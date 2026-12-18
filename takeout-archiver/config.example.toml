@@ -1,0 +1,50 @@
+# takeout-archiver 設定ファイル
+# 置き場所（どちらか）:
+#   Windows: %APPDATA%\takeout-archiver\config.toml
+#   macOS  : ~/Library/Application Support/takeout-archiver/config.toml
+# または --config オプション / 環境変数 TAKEOUT_ARCHIVER_CONFIG で指定。
+# ※ 認証情報（トークン・パスワード）はこのファイルに書かないこと。
+
+[paths]
+# 外付けHDD上の保存先ルート。HDDが未接続なら何もせず通知して終了する。
+#   Windows例: "E:/GooglePhotosArchive"
+#   macOS例  : "/Volumes/MyHDD/GooglePhotosArchive"
+hdd_root = "E:/GooglePhotosArchive"
+
+# ブラウザのダウンロード先。空なら ~/Downloads
+downloads_dir = ""
+
+# 重複チェックの参照のみに使う既存バックアップフォルダ（読み取り専用。何も書き込まない）
+existing_dirs = []
+
+[gmail]
+# Google Cloud Console で作った「デスクトップアプリ」OAuthクライアントのJSON
+client_secret_file = "~/.takeout-archiver/client_secret.json"
+# Takeout メールの検索条件（Gmail検索構文）
+query = 'from:noreply@google.com (takeout OR "Google データ" OR "Google data") newer_than:30d'
+# ダウンロードリンクの有効日数（メール受信日起点）
+link_valid_days = 7
+# 処理結果を自分宛てにメール送信する（gmail.send スコープが追加で必要）
+notify_email = true
+
+[download]
+# 既定ブラウザで同時に開くパート数
+open_parallel = 2
+# 1パートがダウンロードフォルダに現れるまでの待ち時間（分）。ダウンロード進行中は延長される
+part_timeout_minutes = 90
+# 失敗時に開き直す回数
+max_retries = 3
+# パート数がメールから判らない場合、存在確認のため次番号を試す時の待ち時間（分）
+probe_timeout_minutes = 20
+# 使うブラウザ。空なら既定ブラウザ。例: "chrome" / "firefox" / "safari"
+browser = ""
+# ダウンロード完了を待つ全体の上限（時間）
+max_wait_hours = 12
+
+[ingest]
+# 展開・検証が全て成功したzipを残すか（false なら検証後に削除。inbox に手動で置いたzipは常に残す）
+keep_archives = false
+# 保存後にHDD上のファイルを読み直してハッシュ照合する
+verify_after_write = true
+# HDDの空き容量がこれを下回ったら処理しない（GB）
+min_free_gb = 20
